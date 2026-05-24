@@ -1,0 +1,53 @@
+<div class="container">
+  <h1>Smart Document AI</h1>
+  <p class="subtitle">Upload a PDF and ask questions using AI</p>
+
+  <div class="card">
+    <h2>Upload Document</h2>
+    <input type="file" accept=".pdf" (change)="onFileSelect($event)" />
+    <button (click)="uploadFile()" [disabled]="!selectedFile || uploading">
+      {{ uploading ? 'Uploading...' : 'Upload PDF' }}
+    </button>
+    @if (uploadMessage) {
+      <p class="success">{{ uploadMessage }}</p>
+    }
+  </div>
+
+  <div class="card">
+    <h2>Ask a Question</h2>
+    <input
+      type="text"
+      [(ngModel)]="question"
+      placeholder="What are the skills of this person?"
+    />
+    <button (click)="askQuestion()" [disabled]="!question || asking">
+      {{ asking ? 'Thinking...' : 'Ask AI' }}
+    </button>
+    @if (answer) {
+      <div class="answer">
+        <p><strong>Intent:</strong> {{ intent }}</p>
+        <p><strong>Answer:</strong> {{ answer }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="card">
+    <h2>Search Documents</h2>
+    <input
+      type="text"
+      [(ngModel)]="searchQuery"
+      placeholder="Python skills..."
+    />
+    <button (click)="search()" [disabled]="!searchQuery || searching">
+      {{ searching ? 'Searching...' : 'Search' }}
+    </button>
+    @if (searchResults.length > 0) {
+      <div class="results">
+        <h3>Results:</h3>
+        @for (result of searchResults; track result) {
+          <div class="result-item">{{ result }}</div>
+        }
+      </div>
+    }
+  </div>
+</div>
